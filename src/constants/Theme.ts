@@ -1,17 +1,17 @@
 // Modern Premium Dark Theme
 export const Colors = {
-    primary: '#8A2BE2', // BlueViolet - Vibrant and Purposeful
-    primaryDark: '#4B0082', // Indigo - Deep depth
-    secondary: '#00D4FF', // Cyan - Highlight accents
-    background: '#0F172A', // Slate 900 - Rich dark blue/gray
-    surface: 'rgba(30, 41, 59, 0.7)', // Slate 800 with opacity for glassmorphism
-    surfaceLight: '#334155', // Slate 700
+    primary: '#6366F1', // Indigo 500 - Clear and Modern
+    primaryDark: '#312E81', // Indigo 900 - Deepest Brand
+    secondary: '#10B981', // Emerald 500 - High Contrast Action
+    background: '#020617', // Slate 950 - Deepest Dark
+    surface: 'rgba(15, 23, 42, 0.7)', // Slate 900 Glassmorphism
+    surfaceLight: '#1E293B', // Slate 800
     text: '#F8FAFC', // Slate 50
     textSecondary: '#94A3B8', // Slate 400
-    error: '#EF4444', // Red 500
+    error: '#F43F5E', // Rose 500 - Sophisticated Red
     success: '#10B981', // Emerald 500
-    border: 'rgba(148, 163, 184, 0.1)', // Subtle border
-    overlay: 'rgba(15, 23, 42, 0.8)', // Dark overlay
+    border: 'rgba(255, 255, 255, 0.06)', // Ultra-subtle border
+    overlay: 'rgba(2, 6, 23, 0.85)', // Deep overlay
 };
 
 export const Spacing = {
@@ -24,6 +24,7 @@ export const Spacing = {
 };
 
 export const FontSize = {
+    xs: 12,
     sm: 14,
     md: 16,
     lg: 20,

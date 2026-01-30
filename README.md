@@ -51,16 +51,36 @@ Purpose Alarm is not just another alarm clock; it's a productivity-focused mobil
    npm install
    ```
 
-3. **Start the development server**:
-   ```bash
-   npm start
-   ```
+### Running the App
 
-4. **Run the app**:
-   - For **Mobile**: Scan the QR code displayed in the terminal with your phone.
-   - For **Web**: Press `w` in the terminal.
-   - For **Android**: Press `a`.
-   - For **iOS**: Press `i`.
+1.  **Start the development server**:
+    ```bash
+    npm start
+    ```
+2.  **Open on your phone**:
+    -   Download the **Expo Go** app from the Google Play Store (Android) or App Store (iOS).
+    -   Ensure your phone and computer are on the **same Wi-Fi network**.
+    -   Scan the **QR code** displayed in your terminal using the Expo Go app (Android) or the Camera app (iOS).
+
+## 📱 Usage on Mobile
+
+To get the most out of Purpose Alarm on your phone, follow these steps:
+
+1.  **Grant Permissions**: When you first open the app, it will ask for **Notification Permissions**. This is required so the alarm can ring when the app is in the background or your phone is locked.
+2.  **Create an Alarm**: Tap the `+` button and specify:
+    -   **Time**: When you want to wake up.
+    -   **Purpose**: The specific reason you're waking up (e.g., "Hit the gym", "Finish the presentation"). This will be displayed prominently.
+    -   **Days**: Select which days to repeat.
+3.  **The Wake-Up Experience**:
+    -   When the alarm time is reached, a **high-priority notification** will appear with your "Purpose" as the title.
+    -   The app will automatically open to the **Trigger Screen**.
+    -   Your purpose is displayed in **extra-large text** at the top of the screen to focus your mind.
+4.  **Stopping the Alarm**:
+    -   The alarm sound will play continuously.
+    -   To stop the sound, you must solve **3 medium-difficulty math puzzles**.
+    -   Input the correct answer and tap **Submit Answer**.
+    -   The alarm only dismisses once all puzzles are solved!
+5.  **Snoozing**: If you have snoozes left, you can tap the **Snooze** button for a 5-minute delay, though we recommend rising with purpose immediately!
 
 ## 📂 Project Structure
 

@@ -142,16 +142,16 @@ export default function AlarmTriggerScreen() {
             end={{ x: 0, y: 1.5 }} // Stronger gradient at bottom
             style={styles.container}
         >
-            <View style={styles.header}>
-                <Animated.View style={{ transform: [{ scale }] }}>
-                    <AlertCircle size={80} color="#FFF" />
-                </Animated.View>
-                <Text style={styles.title}>IT IS TIME</Text>
+            <View style={styles.purposeContainer}>
+                <Text style={styles.purposeLabel}>YOUR PURPOSE FOR TODAY:</Text>
+                <Text style={styles.purposeText}>{alarm.purpose.toUpperCase()}</Text>
             </View>
 
-            <View style={styles.purposeContainer}>
-                <Text style={styles.purposeLabel}>YOUR PURPOSE:</Text>
-                <Text style={styles.purposeText}>{alarm.purpose}</Text>
+            <View style={styles.header}>
+                <Animated.View style={{ transform: [{ scale }] }}>
+                    <AlertCircle size={60} color="#FFF" />
+                </Animated.View>
+                <Text style={styles.title}>IT IS TIME TO WAKE UP</Text>
             </View>
 
             <View style={styles.card}>
@@ -211,23 +211,25 @@ const styles = StyleSheet.create({
     },
     purposeContainer: {
         alignItems: 'center',
-        marginBottom: Spacing.xxl,
+        marginBottom: Spacing.xl,
+        marginTop: Spacing.xl,
     },
     purposeLabel: {
-        color: '#CCC',
-        fontSize: FontSize.sm,
+        color: 'rgba(255,255,255,0.7)',
+        fontSize: FontSize.xs,
         fontWeight: 'bold',
         marginBottom: Spacing.xs,
-        letterSpacing: 1,
+        letterSpacing: 2,
     },
     purposeText: {
         color: '#FFF',
-        fontSize: 32,
-        fontWeight: 'bold',
+        fontSize: 42,
+        fontWeight: '900',
         textAlign: 'center',
         textShadowColor: 'rgba(0,0,0,0.5)',
         textShadowOffset: { width: 0, height: 2 },
-        textShadowRadius: 4,
+        textShadowRadius: 10,
+        paddingHorizontal: Spacing.md,
     },
     card: {
         backgroundColor: Colors.surface,

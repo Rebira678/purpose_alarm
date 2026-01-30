@@ -62,12 +62,14 @@ export const AlarmService = {
 
             await Notifications.scheduleNotificationAsync({
                 content: {
-                    title: 'Wake Up!',
-                    body: alarm.purpose,
+                    title: '⏰ ' + alarm.purpose, // Purpose as title - shown prominently
+                    body: 'Time to wake up! Solve puzzles to dismiss.',
                     data: { alarmId: alarm.id, purpose: alarm.purpose },
                     categoryIdentifier: 'ALARM',
-                    sound: false, // We play custom sound
+                    sound: 'default', // Use default sound as backup
                     priority: Notifications.AndroidNotificationPriority.MAX,
+                    sticky: true, // Cannot be dismissed by swiping
+                    autoDismiss: false, // Don't auto-dismiss
                 },
                 trigger: {
                     date: triggerDate.toDate(),
@@ -84,12 +86,14 @@ export const AlarmService = {
 
                 await Notifications.scheduleNotificationAsync({
                     content: {
-                        title: 'Wake Up!',
-                        body: alarm.purpose,
+                        title: '⏰ ' + alarm.purpose,
+                        body: 'Time to wake up! Solve puzzles to dismiss.',
                         data: { alarmId: alarm.id, purpose: alarm.purpose },
                         categoryIdentifier: 'ALARM',
-                        sound: false,
+                        sound: 'default',
                         priority: Notifications.AndroidNotificationPriority.MAX,
+                        sticky: true,
+                        autoDismiss: false,
                     },
                     trigger: {
                         weekday: day + 1,
@@ -105,14 +109,20 @@ export const AlarmService = {
     },
 
     async cancelAlarm(alarmId: string) {
+        if (Platform.OS === 'web') return;
+
         // We used alarmId as identifier for single, and alarmId-day for repeating
         // Best way is to cancel all notifications that start with alarmId?
         // Expo doesn't support wildcard cancel.
         // So we just try to cancel all possible variants.
 
-        await Notifications.cancelScheduledNotificationAsync(alarmId);
-        for (let i = 0; i < 7; i++) {
-            await Notifications.cancelScheduledNotificationAsync(`${alarmId}-${i}`);
+        try {
+            await Notifications.cancelScheduledNotificationAsync(alarmId);
+            for (let i = 0; i < 7; i++) {
+                await Notifications.cancelScheduledNotificationAsync(`${alarmId}-${i}`);
+            }
+        } catch (error) {
+            console.log('Error canceling notification:', error);
         }
     },
 

@@ -28,22 +28,37 @@ export default function App() {
 
   useEffect(() => {
     async function setup() {
-      await NotificationService.requestPermissions();
+      const granted = await NotificationService.requestPermissions();
+      if (!granted) {
+        // Log to console instead of Alert to avoid blocking startup, 
+        // but it's important for the user to know. 
+        // For a real app, we'd show a custom UI here.
+        console.warn('Notification permissions not granted. Alarms may not ring in background.');
+      }
       await NotificationService.setupNotificationChannel();
       NotificationService.configure();
     }
     setup();
 
+    // Listen for when notification is received (alarm time reached) - auto-trigger alarm
+    const receivedSubscription = Notifications.addNotificationReceivedListener(notification => {
+      const { alarmId } = notification.request.content.data as { alarmId?: string };
+      if (alarmId && navigationRef.current) {
+        navigationRef.current.navigate('AlarmTrigger', { alarmId });
+      }
+    });
+
     // Listen for notification interaction (tap or full screen intent)
-    const subscription = Notifications.addNotificationResponseReceivedListener(response => {
-      const { alarmId } = response.notification.request.content.data;
+    const responseSubscription = Notifications.addNotificationResponseReceivedListener(response => {
+      const { alarmId } = response.notification.request.content.data as { alarmId?: string };
       if (alarmId && navigationRef.current) {
         navigationRef.current.navigate('AlarmTrigger', { alarmId });
       }
     });
 
     return () => {
-      subscription.remove();
+      receivedSubscription.remove();
+      responseSubscription.remove();
     };
   }, []);
 
