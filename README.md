@@ -4,7 +4,7 @@
 
 Purpose Alarm is not just another alarm clock; it's a productivity-focused mobile application designed to ensure you start your day by reminding you of *why* you're waking up. Built with **React Native** and **Expo**, it features a stunning, modern dark theme with glassmorphic elements and high-energy gradients.
 
-![Purpose Alarm Hero](https://via.placeholder.com/800x400/0F172A/8A2BE2?text=Purpose+Alarm+-+Rise+and+Shine)
+![Purpose Alarm Hero](./assets/front.png)![Purpose Alarm Heros](./assets/back.png)
 
 ## ✨ Features
 
